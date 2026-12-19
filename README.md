@@ -1,5 +1,7 @@
 # Tir au Canyon 🎯
 
+> Ce dépôt contient aussi **Mon petit jardin** 🌱, une app pour téléphone où l'on fait pousser des plantes en vrai temps réel : voir [`jardin/`](jardin/README.md).
+
 Un petit jeu de tir sur cibles en réalité virtuelle, pour **Meta Quest** (testé pour le Quest 2), fait en **WebXR** avec [three.js](https://threejs.org).
 Il marche aussi sans casque, à la souris ou au doigt.
 

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" data-time="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon petit jardin</title>
+<meta name="description" content="Un petit jardin sur ton téléphone : sème des graines, arrose, mets au soleil, chasse les pucerons. Tout pousse en vrai temps réel, même quand l’app est fermée.">
+<meta name="theme-color" content="#7cc8ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jardin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5C8.8 7.2 5.5 10.5 5.5 14.5a6.5 6.5 0 0 0 13 0c0-4-3.3-7.3-6.5-12Z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="currentColor"/><path d="M9 1.5v2M1.5 9h2M3.7 3.7l1.4 1.4M14.3 3.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 20.5h10a4 4 0 0 0 .3-8 5.5 5.5 0 0 0-10.4 1.6A3.2 3.2 0 0 0 8 20.5Z" fill="currentColor" stroke="var(--card,#fff)" stroke-width="1.6"/></symbol>
+  <symbol id="i-shade" viewBox="0 0 24 24"><path d="M6.5 19.5h11a4.5 4.5 0 0 0 .4-9 6 6 0 0 0-11.4 1.8 3.6 3.6 0 0 0 0 7.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 2.5h8l-1 4H9Z" fill="currentColor"/><path d="M7.2 7.5h9.6l2.4 13a1.3 1.3 0 0 1-1.3 1.5H6.1a1.3 1.3 0 0 1-1.3-1.5Z" fill="currentColor"/><path d="M12 18.5v-5m0 2.2c0-2 1.4-3.2 3.3-3.2 0 2-1.4 3.2-3.3 3.2Zm0-.4c0-1.8-1.2-2.8-2.9-2.8 0 1.8 1.2 2.8 2.9 2.8Z" stroke="var(--card,#fff)" stroke-width="1.3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="13.5" rx="5.2" ry="6.5" fill="currentColor"/><circle cx="12" cy="6" r="2.8" fill="currentColor"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5 4 21M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 3.6 9 1.5M13.5 3.6 15 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M7 10 10.5 3.5M17 10l-3.5-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2.5 9.5h19l-2.2 10.2a1.8 1.8 0 0 1-1.8 1.4h-11a1.8 1.8 0 0 1-1.8-1.4Z" fill="currentColor"/><path d="M9 13v5M12 13v5M15 13v5" stroke="var(--card,#fff)" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21.5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 12C12 7 8.5 4.5 3.5 4.5 3.5 9.5 7 12 12 12Zm0-1.5c0-4.6 3.2-7 7.8-7 0 4.6-3.2 7-7.8 7Z" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3.5-1 6.3-.6 8.2 1.2v15C9.3 19 6.5 18.6 3 19.6ZM21 4.5c-3.5-1-6.3-.6-8.2 1.2v15c1.9-1.7 4.7-2.1 8.2-1.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 9a4.8 4.8 0 0 1 9-2.4A4.8 4.8 0 0 1 21 9c0 6-9 11.5-9 11.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5.5l3.5 2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header id="sky">
+  <div class="sky-art" aria-hidden="true"><i class="stars"></i><i class="cloud c1"></i><i class="cloud c2"></i><i id="sunball" class="sunball"></i><i id="moon" class="moon"></i></div>
+  <div class="sky-text">
+    <h1>Mon petit jardin</h1>
+    <p id="clock"></p>
+    <p id="daynote"></p>
+  </div>
+</header>
+
+<p id="demo" class="demo" hidden></p>
+
+<main>
+  <section id="v-garden" class="view" aria-label="Mon jardin">
+    <div id="pots" class="pots"></div>
+    <p class="foot">Tout pousse en vrai temps réel, même quand l’app est fermée. Reviens voir tes plantes chaque jour !</p>
+  </section>
+
+  <section id="v-seeds" class="view" aria-label="Les graines" hidden>
+    <div id="install" class="card install" hidden></div>
+    <h2>Comment ça marche</h2>
+    <ul class="rules">
+      <li><svg><use href="#i-clock"/></svg><p><b>En vrai temps.</b> Les plantes poussent au rythme de la nature, jour et nuit, même app fermée : le cresson se coupe en une semaine, la tomate donne ses fruits en trois mois.</p></li>
+      <li><svg class="c-water"><use href="#i-drop"/></svg><p><b>L’eau.</b> La terre sèche petit à petit, plus vite le jour, au soleil et quand la plante est grande. Arrose quand elle a soif, mais pas trop : dans une terre détrempée, les racines pourrissent.</p></li>
+      <li><svg class="c-sun"><use href="#i-sun"/></svg><p><b>La lumière.</b> Chaque plante a sa place préférée : plein soleil, mi-ombre ou ombre. Mal placée, elle pousse lentement. Le ciel de l’app suit le vrai jour et la vraie nuit.</p></li>
+      <li><svg class="c-fert"><use href="#i-bag"/></svg><p><b>L’engrais.</b> Dès les premières vraies feuilles, il fait pousser 25 % plus vite pendant 10 jours. Trop tôt, ou moins de 7 jours après le précédent, il brûle les racines.</p></li>
+      <li><svg class="c-pest"><use href="#i-bug"/></svg><p><b>Les nuisibles.</b> Les pucerons arrivent le jour et se multiplient, les limaces sortent la nuit. Touche-les sur la plante pour les enlever.</p></li>
+      <li><svg class="c-health"><use href="#i-heart"/></svg><p><b>La santé.</b> Oubliée, une plante fane, puis meurt au bout de quelques jours. Bien soignée, elle reprend des forces.</p></li>
+    </ul>
+    <h2>Les graines</h2>
+    <div id="guide" class="guide"></div>
+  </section>
+
+  <section id="v-basket" class="view" aria-label="Mes récoltes" hidden>
+    <h2>Mes récoltes</h2>
+    <div id="basket"></div>
+    <h2>Sauvegarde</h2>
+    <div class="card">
+      <p>Ton jardin est enregistré sur cet appareil. Pour le retrouver sur un autre téléphone, copie ton code de sauvegarde et colle-le là-bas.</p>
+      <div class="row-btns">
+        <button id="bExport" class="btn">Copier mon code</button>
+        <button id="bImport" class="btn">Restaurer un code</button>
+      </div>
+      <button id="bReset" class="link-danger">Tout recommencer à zéro</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Menu">
+  <button data-view="garden" aria-current="page"><svg><use href="#i-sprout"/></svg>Jardin</button>
+  <button data-view="seeds"><svg><use href="#i-book"/></svg>Graines</button>
+  <button data-view="basket"><svg><use href="#i-basket"/></svg>Récoltes</button>
+</nav>
+
+<dialog id="plantDlg" class="sheet full" aria-labelledby="pName">
+  <div class="sheet-in">
+    <div class="bar">
+      <button class="icon-btn" data-close aria-label="Retour au jardin"><svg><use href="#i-back"/></svg></button>
+      <div class="bar-title"><h2 id="pName"></h2><p id="pSown"></p></div>
+    </div>
+    <div id="pStageBox" class="stagebox">
+      <div id="pArt"></div>
+      <svg class="can" viewBox="0 0 70 50" aria-hidden="true"><path d="M14 14h30l-3 30H17Z" fill="#4f9bd6"/><path d="M44 22 64 8l3 4-21 16" fill="#3e86c0"/><ellipse cx="65.5" cy="10" rx="3.5" ry="5" transform="rotate(-35 65.5 10)" fill="#2f6fa3"/><path d="M18 14c0-12 22-12 22 0" stroke="#3e86c0" stroke-width="4" fill="none"/><path d="M17 20h27" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg>
+      <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="pFloat" class="float" aria-hidden="true"></div>
+    </div>
+    <div class="stage">
+      <p class="stage-line"><strong id="pStage"></strong><span id="pDay"></span></p>
+      <div class="track"><i id="pStageBar"></i></div>
+      <p id="pNext" class="muted"></p>
+    </div>
+    <p id="pHint" class="hint"></p>
+    <div class="actions">
+      <button id="aWater" class="act water"><svg><use href="#i-drop"/></svg>Arroser</button>
+      <button id="aFert" class="act fert"><svg><use href="#i-bag"/></svg>Engrais</button>
+      <button id="aPests" class="act pests"><svg><use href="#i-bug"/></svg><span>Nuisibles</span></button>
+      <button id="aHarvest" class="act harvest"><svg><use href="#i-basket"/></svg>Récolter</button>
+    </div>
+    <div class="gauges">
+      <div class="gauge">
+        <p><span>Humidité de la terre</span><b id="gWaterTxt"></b></p>
+        <div class="track water"><i id="gWaterIdeal" class="ideal"></i><i id="gWater"></i></div>
+        <small id="gWaterNote"></small>
+      </div>
+      <div class="gauge">
+        <p><span>Santé</span><b id="gHealthTxt"></b></p>
+        <div class="track health"><i id="gHealth"></i></div>
+      </div>
+      <div class="gauge">
+        <p><span>Emplacement</span></p>
+        <div id="gLight" class="seg" role="group" aria-label="Emplacement du pot">
+          <button data-light="sun"><svg><use href="#i-sun"/></svg>Soleil</button>
+          <button data-light="half"><svg><use href="#i-half"/></svg>Mi-ombre</button>
+          <button data-light="shade"><svg><use href="#i-shade"/></svg>Ombre</button>
+        </div>
+        <small id="gLightNote"></small>
+      </div>
+      <div class="gauge">
+        <p><span>Engrais</span></p>
+        <small id="gFertNote"></small>
+      </div>
+    </div>
+    <h3>Journal</h3>
+    <ol id="pLog" class="log"></ol>
+    <button id="aRemove" class="link-danger">Arracher la plante</button>
+  </div>
+</dialog>
+
+<dialog id="seedDlg" class="sheet" aria-labelledby="seedTitle">
+  <div class="sheet-in">
+    <div class="bar">
+      <div class="bar-title"><h2 id="seedTitle">Que veux-tu semer ?</h2><p id="seedPot"></p></div>
+      <button class="icon-btn" data-close aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="seedList" class="seed-list"></div>
+  </div>
+</dialog>
+
+<dialog id="msgDlg" class="msg" aria-labelledby="mTitle">
+  <form method="dialog">
+    <h2 id="mTitle"></h2>
+    <div id="mBody"></div>
+    <textarea id="mInput" rows="4" hidden aria-label="Code de sauvegarde"></textarea>
+    <div class="row-btns">
+      <button id="mCancel" value="cancel" class="btn ghost">Annuler</button>
+      <button id="mOk" value="ok" class="btn">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
